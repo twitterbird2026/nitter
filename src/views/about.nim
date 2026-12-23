@@ -2,12 +2,6 @@
 import os, strformat
 import karax/[karaxdsl, vdom]
 
-const
-  date = staticExec("git show -s --format=\"%cd\" --date=format:\"%Y.%m.%d\"")
-  hash = staticExec("git show -s --format=\"%h\"")
-  link = "https://github.com/zedeus/nitter/commit/" & hash
-  version = &"{date}-{hash}"
-
 var aboutHtml: string
 
 proc initAboutPage*(dir: string) =
@@ -20,7 +14,3 @@ proc initAboutPage*(dir: string) =
 proc renderAbout*(): VNode =
   buildHtml(tdiv(class="overlay-panel")):
     verbatim aboutHtml
-    h2: text "Instance info"
-    p:
-      text "Version "
-      a(href=link): text version

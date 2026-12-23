@@ -9,7 +9,6 @@ import jester
 
 const
   doctype = "<!DOCTYPE html>\n"
-  lp = readFile("public/lp.svg")
 
 proc toTheme(theme: string): string =
   theme.toLowerAscii.replace(" ", "_")
@@ -31,8 +30,6 @@ proc renderNavbar(cfg: Config; req: Request; rss, canonical: string): VNode =
         icon "search", title="Search", href="/search"
         if rss.len > 0:
           icon "rss", title="RSS Feed", href=rss
-        icon "bird", title="Open in X", href=canonical
-        a(href="https://liberapay.com/zedeus"): verbatim lp
         icon "info", title="About", href="/about"
         icon "cog", title="Preferences", href=("/settings?referer=" & encodeUrl(path))
 
@@ -60,7 +57,7 @@ proc renderHead*(prefs: Prefs; cfg: Config; req: Request; titleText=""; desc="";
     link(rel="icon", type="image/png", sizes="32x32", href="/favicon-32x32.png")
     link(rel="icon", type="image/png", sizes="16x16", href="/favicon-16x16.png")
     link(rel="manifest", href="/site.webmanifest")
-    link(rel="mask-icon", href="/safari-pinned-tab.svg", color="#ff6c60")
+    link(rel="mask-icon", href="/safari-pinned-tab.svg", color="#1d9bf0")
     link(rel="search", type="application/opensearchdescription+xml", title=cfg.title,
                             href=opensearchUrl)
 

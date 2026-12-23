@@ -12,8 +12,8 @@ import routes/[
   preferences, timeline, status, media, search, rss, list, community, debug,
   unsupported, embed, resolver, broadcast, space, article, router_utils]
 
-const instancesUrl = "https://github.com/zedeus/nitter/wiki/Instances"
-const issuesUrl = "https://github.com/zedeus/nitter/issues"
+const blueskyUrl = "https://bsky.app/profile/twitter.run.place"
+const issuesUrl = "https://github.com/twitterbird2026/nitter/issues"
 
 let
   configPath = getEnv("NITTER_CONF_FILE", "./nitter.conf")
@@ -116,14 +116,13 @@ routes:
     resp Http500, showError("Network error occurred, please try again.", cfg)
 
   error RateLimitError:
-    const link = a("another instance", href = instancesUrl)
     resp Http429, showError(
-      &"Instance has been rate limited.<br>Use {link} or try again later.", cfg)
+      &"We have been rate limited by X.<br>Please try again later.", cfg)
 
   error NoSessionsError:
-    const link = a("another instance", href = instancesUrl)
+    const link = a("our Bluesky page", href = blueskyUrl)
     resp Http429, showError(
-      &"Instance has no auth tokens, or is fully rate limited.<br>Use {link} or try again later.", cfg)
+      &"We have run out of auth tokens.<br>Please check {link} for any updates.", cfg)
 
   extend articleRoute, ""
   extend rss, ""

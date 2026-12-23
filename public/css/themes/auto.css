@@ -1,2 +1,2 @@
-@import "nitter.css" (prefers-color-scheme: dark);
+@import "twitter_dark.css" (prefers-color-scheme: dark);
 @import "twitter.css" (prefers-color-scheme: light);
